@@ -116,8 +116,8 @@ bindsym $mod+Shift+0 move container to workspace number 10
 ### Visuals ###
 
 # Titlebar
-titlebar_padding 10
-titlebar_border_thickness 2
+#titlebar_padding 10
+#titlebar_border_thickness 2
 
 # Border style
 corner_radius 6
@@ -126,41 +126,37 @@ default_floating_border none
 
 # Gaps
 gaps outer 10
-gaps inner 20
-smart_borders on
+gaps inner 15
 
 # Blur/FX
-blur enable
-blur_xray enable
-blur_passes 3
-blur_radius 6
+animation_duration_ms 250
 default_dim_inactive 0.0
+
+blur enable
+blur_xray disable
+blur_passes 4
+blur_radius 4
+#blur_noise 0
+#blur_brightness 1
+#blur_contrast 1
+#blur_saturation 1
+
 shadows enable
 shadow_blur_radius 15
 shadow_color #0000007F
 
 # Per app FX
-layer_effects "xyz.armcord.ArmCord" blur enable; shadows enable
-layer_effects "evince"              blur enable; shadows enable
-layer_effects "foot"                blur enable; shadows enable
-layer_effects "gtk-layer-shell"     blur enable; shadows enable
-layer_effects "nwg-look"            blur enable; shadows enable
-layer_effects "pavucontrol"         blur enable; shadows enable
-layer_effects "Signal"              blur enable; shadows enable
-layer_effects "waybar"              blur enable; shadows enable
-layer_effects "wdisplay"            blur enable; shadows enable
-layer_effects "wofi"                blur enable; shadows enable
+layer_effects "gtk-layer-shell" blur enable; shadows enable
+layer_effects "waybar"          blur enable; shadows enable
+layer_effects "wofi"            blur enable; shadows enable
 
-for_window [app_id="xyz.armcord.ArmCord"]        opacity 0.93
-for_window [app_id="blueman-manager"]            opacity 0.93
-for_window [app_id="connman-gtk"]                opacity 0.93
-for_window [app_id="evince"]                     opacity 0.93
-for_window [app_id="com.github.tchx84.Flatseal"] opacity 0.93
-for_window [app_id="nwg-look"]                   opacity 0.93
-for_window [app_id="pavucontrol"]                opacity 0.93
-for_window [app_id="Signal"]                     opacity 0.93
-for_window [app_id="wdisplay"]                   opacity 0.93
-for_window [app_id="wofi"]                       opacity 0.93
+for_window [class=".*"]                              opacity 0.90
+for_window [app_id=".*"]                             opacity 0.90
+for_window [app_id="foot"]                           opacity 0.92
+for_window [app_id="firefox*"]                       opacity 1
+for_window [app_id="gimp*"]                          opacity 1
+for_window [app_id="com.brave.Browser"]              opacity 1
+for_window [app_id="com.moonlight_stream.Moonlight"] opacity 1
 
 # Per app autofloat
 for_window [app_id="blueman-manager"]           floating enable
@@ -171,7 +167,7 @@ for_window [app_id="pavucontrol"]               floating enable
 output * bg $XDG_DATA_HOME/wallpapers/bg.png fill
 
 # Fonts
-font pango:RobotoMono Nerd Font 10
+font pango:RobotoMono Nerd Font 11
 
 # Start flavours
 # Base16 Rose Pine
